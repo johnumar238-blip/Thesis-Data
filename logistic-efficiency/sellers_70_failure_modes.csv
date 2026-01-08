@@ -1,0 +1,316 @@
+failure_modes,seller_id,business_type,region,product_category,payment_mode,S (severity),O (occurrence),D (detection),RPN,risk,risk_value
+cod_trust_issue,SELLER-3004,SME Exporter,Gwadar,Textiles,COD Heavy,2,3,4,24,very low,0
+cod_trust_issue,SELLER-3007,Marketplace Seller,Islamabad,Machinery,Balanced,7,9,6,378,high,1
+cod_trust_issue,SELLER-3008,Large Enterprise,Gwadar,Electronics,COD Heavy,4,5,3,60,low,0
+cod_trust_issue,SELLER-3030,Large Enterprise,Karachi,Auto Parts,Online Heavy,5,5,3,75,low,0
+cod_trust_issue,SELLER-3034,Marketplace Seller,Gwadar,Auto Parts,Balanced,9,5,5,225,medium,1
+cod_trust_issue,SELLER-3037,SME Exporter,Gwadar,Electronics,Online Heavy,8,5,5,200,medium,1
+cod_trust_issue,SELLER-3041,Large Enterprise,Islamabad,Pharmaceuticals,COD Heavy,8,9,5,360,high,1
+cod_trust_issue,SELLER-3042,SME Exporter,Gwadar,Machinery,Balanced,5,5,4,100,low,0
+cod_trust_issue,SELLER-3047,Large Enterprise,Gwadar,Auto Parts,COD Heavy,9,4,5,180,medium,1
+cod_trust_issue,SELLER-3053,Marketplace Seller,Multan,Textiles,Balanced,9,5,5,225,medium,1
+cod_trust_issue,SELLER-3058,SME Exporter,Karachi,Electronics,Balanced,7,7,6,294,high,1
+cod_trust_issue,SELLER-3069,Marketplace Seller,Multan,Textiles,Online Heavy,8,4,5,160,medium,1
+cod_trust_issue,SELLER-3070,Logistics Provider,Multan,Pharmaceuticals,Balanced,4,5,3,60,low,0
+cod_trust_issue,SELLER-3071,SME Exporter,Karachi,Textiles,Balanced,7,5,5,175,medium,1
+cod_trust_issue,SELLER-3073,Logistics Provider,Multan,Auto Parts,COD Heavy,8,10,5,400,high,1
+cod_trust_issue,SELLER-3084,SME Exporter,Lahore,Auto Parts,Online Heavy,7,10,6,420,high,1
+cod_trust_issue,SELLER-3089,Large Enterprise,Lahore,Electronics,Online Heavy,10,7,4,280,high,1
+cod_trust_issue,SELLER-3096,Large Enterprise,Karachi,Auto Parts,Balanced,7,10,5,350,high,1
+cod_trust_issue,SELLER-3098,SME Exporter,Karachi,Home & Kitchen,COD Heavy,6,5,4,120,low,0
+cod_trust_issue,SELLER-3106,SME Exporter,Karachi,Auto Parts,Online Heavy,6,5,3,90,low,0
+cod_trust_issue,SELLER-3108,SME Exporter,Faisalabad,Electronics,COD Heavy,7,4,4,112,low,0
+cod_trust_issue,SELLER-3122,SME Exporter,Gwadar,Pharmaceuticals,COD Heavy,5,5,4,100,low,0
+cod_trust_issue,SELLER-3131,SME Exporter,Gwadar,Electronics,Online Heavy,8,7,5,280,high,1
+cod_trust_issue,SELLER-3134,Marketplace Seller,Lahore,Textiles,COD Heavy,10,8,5,400,high,1
+cod_trust_issue,SELLER-3135,SME Exporter,Gwadar,Textiles,COD Heavy,5,3,4,60,low,0
+cod_trust_issue,SELLER-3140,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,5,6,4,120,low,0
+cod_trust_issue,SELLER-3142,Large Enterprise,Faisalabad,Auto Parts,COD Heavy,4,2,1,8,very low,0
+cod_trust_issue,SELLER-3143,SME Exporter,Faisalabad,Textiles,COD Heavy,9,5,4,180,medium,1
+cod_trust_issue,SELLER-3145,SME Exporter,Multan,Electronics,Online Heavy,9,6,4,216,medium,1
+cod_trust_issue,SELLER-3151,SME Exporter,Islamabad,Home & Kitchen,Balanced,6,5,3,90,low,0
+cod_trust_issue,SELLER-3155,SME Exporter,Faisalabad,Electronics,Balanced,7,5,5,175,medium,1
+cod_trust_issue,SELLER-3160,SME Exporter,Islamabad,Pharmaceuticals,Online Heavy,7,8,5,280,high,1
+cod_trust_issue,SELLER-3161,Large Enterprise,Faisalabad,Pharmaceuticals,COD Heavy,9,4,4,144,low,0
+cod_trust_issue,SELLER-3173,SME Exporter,Lahore,Machinery,COD Heavy,5,1,3,15,very low,0
+cod_trust_issue,SELLER-3176,Large Enterprise,Gwadar,Auto Parts,COD Heavy,9,7,6,378,high,1
+cod_trust_issue,SELLER-3187,Large Enterprise,Faisalabad,Pharmaceuticals,Online Heavy,10,10,5,500,high,1
+cod_trust_issue,SELLER-3191,Marketplace Seller,Gwadar,Textiles,COD Heavy,7,8,5,280,high,1
+cod_trust_issue,SELLER-3199,Logistics Provider,Gwadar,Machinery,COD Heavy,7,6,5,210,medium,1
+customs_clearance_delay,SELLER-3004,SME Exporter,Gwadar,Textiles,COD Heavy,5,4,2,40,very low,0
+customs_clearance_delay,SELLER-3011,Marketplace Seller,Karachi,Pharmaceuticals,Balanced,9,4,4,144,low,0
+customs_clearance_delay,SELLER-3014,SME Exporter,Gwadar,Home & Kitchen,Balanced,8,5,4,160,medium,1
+customs_clearance_delay,SELLER-3020,Large Enterprise,Karachi,Textiles,Online Heavy,9,9,5,405,high,1
+customs_clearance_delay,SELLER-3027,Large Enterprise,Faisalabad,Textiles,Online Heavy,9,9,5,405,high,1
+customs_clearance_delay,SELLER-3030,Large Enterprise,Karachi,Auto Parts,Online Heavy,9,9,6,486,high,1
+customs_clearance_delay,SELLER-3031,SME Exporter,Faisalabad,Machinery,COD Heavy,6,6,4,144,low,0
+customs_clearance_delay,SELLER-3032,SME Exporter,Islamabad,Machinery,Online Heavy,7,4,4,112,low,0
+customs_clearance_delay,SELLER-3037,SME Exporter,Gwadar,Electronics,Online Heavy,3,5,4,60,low,0
+customs_clearance_delay,SELLER-3041,Large Enterprise,Islamabad,Pharmaceuticals,COD Heavy,6,6,5,180,medium,1
+customs_clearance_delay,SELLER-3047,Large Enterprise,Gwadar,Auto Parts,COD Heavy,7,6,4,168,medium,1
+customs_clearance_delay,SELLER-3050,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,10,10,5,500,high,1
+customs_clearance_delay,SELLER-3055,Marketplace Seller,Faisalabad,Auto Parts,COD Heavy,2,3,1,6,very low,0
+customs_clearance_delay,SELLER-3058,SME Exporter,Karachi,Electronics,Balanced,6,3,4,72,low,0
+customs_clearance_delay,SELLER-3059,SME Exporter,Faisalabad,Textiles,Balanced,9,4,5,180,medium,1
+customs_clearance_delay,SELLER-3061,SME Exporter,Gwadar,Textiles,Online Heavy,6,5,4,120,low,0
+customs_clearance_delay,SELLER-3062,Logistics Provider,Multan,Textiles,COD Heavy,7,4,4,112,low,0
+customs_clearance_delay,SELLER-3069,Marketplace Seller,Multan,Textiles,Online Heavy,7,6,5,210,medium,1
+customs_clearance_delay,SELLER-3070,Logistics Provider,Multan,Pharmaceuticals,Balanced,4,5,3,60,low,0
+customs_clearance_delay,SELLER-3073,Logistics Provider,Multan,Auto Parts,COD Heavy,8,10,5,400,high,1
+customs_clearance_delay,SELLER-3085,SME Exporter,Gwadar,Electronics,Balanced,7,4,5,140,low,0
+customs_clearance_delay,SELLER-3087,Large Enterprise,Islamabad,Machinery,Balanced,9,5,5,225,medium,1
+customs_clearance_delay,SELLER-3089,Large Enterprise,Lahore,Electronics,Online Heavy,7,6,4,168,medium,1
+customs_clearance_delay,SELLER-3096,Large Enterprise,Karachi,Auto Parts,Balanced,2,3,1,6,very low,0
+customs_clearance_delay,SELLER-3098,SME Exporter,Karachi,Home & Kitchen,COD Heavy,9,6,4,216,medium,1
+customs_clearance_delay,SELLER-3101,Large Enterprise,Multan,Home & Kitchen,Online Heavy,9,7,6,378,high,1
+customs_clearance_delay,SELLER-3104,Marketplace Seller,Islamabad,Home & Kitchen,Balanced,5,4,3,60,low,0
+customs_clearance_delay,SELLER-3106,SME Exporter,Karachi,Auto Parts,Online Heavy,9,5,5,225,medium,1
+customs_clearance_delay,SELLER-3113,Logistics Provider,Faisalabad,Auto Parts,Balanced,7,5,5,175,medium,1
+customs_clearance_delay,SELLER-3125,SME Exporter,Lahore,Electronics,COD Heavy,9,4,4,144,low,0
+customs_clearance_delay,SELLER-3126,Logistics Provider,Gwadar,Machinery,COD Heavy,2,2,4,16,very low,0
+customs_clearance_delay,SELLER-3131,SME Exporter,Gwadar,Electronics,Online Heavy,6,5,4,120,low,0
+customs_clearance_delay,SELLER-3134,Marketplace Seller,Lahore,Textiles,COD Heavy,7,6,4,168,medium,1
+customs_clearance_delay,SELLER-3135,SME Exporter,Gwadar,Textiles,COD Heavy,6,5,5,150,low,0
+customs_clearance_delay,SELLER-3138,SME Exporter,Faisalabad,Pharmaceuticals,COD Heavy,7,4,5,140,low,0
+customs_clearance_delay,SELLER-3140,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,5,4,5,100,low,0
+customs_clearance_delay,SELLER-3143,SME Exporter,Faisalabad,Textiles,COD Heavy,10,7,5,350,high,1
+customs_clearance_delay,SELLER-3144,SME Exporter,Faisalabad,Machinery,Online Heavy,6,5,3,90,low,0
+customs_clearance_delay,SELLER-3145,SME Exporter,Multan,Electronics,Online Heavy,7,8,6,336,high,1
+customs_clearance_delay,SELLER-3149,SME Exporter,Faisalabad,Electronics,COD Heavy,5,4,4,80,low,0
+customs_clearance_delay,SELLER-3152,SME Exporter,Faisalabad,Home & Kitchen,COD Heavy,9,4,5,180,medium,1
+customs_clearance_delay,SELLER-3155,SME Exporter,Faisalabad,Electronics,Balanced,7,4,4,112,low,0
+customs_clearance_delay,SELLER-3156,Large Enterprise,Lahore,Textiles,COD Heavy,7,5,4,140,low,0
+customs_clearance_delay,SELLER-3157,Logistics Provider,Gwadar,Auto Parts,COD Heavy,5,6,4,120,low,0
+customs_clearance_delay,SELLER-3161,Large Enterprise,Faisalabad,Pharmaceuticals,COD Heavy,7,5,5,175,medium,1
+customs_clearance_delay,SELLER-3168,SME Exporter,Karachi,Machinery,Online Heavy,9,4,4,144,low,0
+customs_clearance_delay,SELLER-3173,SME Exporter,Lahore,Machinery,COD Heavy,8,4,4,128,low,0
+customs_clearance_delay,SELLER-3176,Large Enterprise,Gwadar,Auto Parts,COD Heavy,8,5,5,200,medium,1
+customs_clearance_delay,SELLER-3177,SME Exporter,Gwadar,Pharmaceuticals,COD Heavy,5,4,5,100,low,0
+customs_clearance_delay,SELLER-3191,Marketplace Seller,Gwadar,Textiles,COD Heavy,8,4,4,128,low,0
+customs_clearance_delay,SELLER-3199,Logistics Provider,Gwadar,Machinery,COD Heavy,7,4,4,112,low,0
+high_logistics_cost,SELLER-3004,SME Exporter,Gwadar,Textiles,COD Heavy,6,5,4,120,low,0
+high_logistics_cost,SELLER-3007,Marketplace Seller,Islamabad,Machinery,Balanced,8,5,5,200,medium,1
+high_logistics_cost,SELLER-3008,Large Enterprise,Gwadar,Electronics,COD Heavy,6,4,5,120,low,0
+high_logistics_cost,SELLER-3011,Marketplace Seller,Karachi,Pharmaceuticals,Balanced,6,6,5,180,medium,1
+high_logistics_cost,SELLER-3014,SME Exporter,Gwadar,Home & Kitchen,Balanced,7,4,4,112,low,0
+high_logistics_cost,SELLER-3020,Large Enterprise,Karachi,Textiles,Online Heavy,5,5,5,125,low,0
+high_logistics_cost,SELLER-3027,Large Enterprise,Faisalabad,Textiles,Online Heavy,6,6,5,180,medium,1
+high_logistics_cost,SELLER-3034,Marketplace Seller,Gwadar,Auto Parts,Balanced,4,4,4,64,low,0
+high_logistics_cost,SELLER-3037,SME Exporter,Gwadar,Electronics,Online Heavy,7,8,5,280,high,1
+high_logistics_cost,SELLER-3041,Large Enterprise,Islamabad,Pharmaceuticals,COD Heavy,6,4,4,96,low,0
+high_logistics_cost,SELLER-3050,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,8,6,4,192,medium,1
+high_logistics_cost,SELLER-3055,Marketplace Seller,Faisalabad,Auto Parts,COD Heavy,6,3,4,72,low,0
+high_logistics_cost,SELLER-3059,SME Exporter,Faisalabad,Textiles,Balanced,7,6,4,168,medium,1
+high_logistics_cost,SELLER-3061,SME Exporter,Gwadar,Textiles,Online Heavy,7,7,6,294,high,1
+high_logistics_cost,SELLER-3077,SME Exporter,Faisalabad,Pharmaceuticals,Online Heavy,7,5,5,175,medium,1
+high_logistics_cost,SELLER-3084,SME Exporter,Lahore,Auto Parts,Online Heavy,6,3,4,72,low,0
+high_logistics_cost,SELLER-3085,SME Exporter,Gwadar,Electronics,Balanced,8,9,5,360,high,1
+high_logistics_cost,SELLER-3087,Large Enterprise,Islamabad,Machinery,Balanced,6,5,5,150,low,0
+high_logistics_cost,SELLER-3096,Large Enterprise,Karachi,Auto Parts,Balanced,6,4,5,120,low,0
+high_logistics_cost,SELLER-3104,Marketplace Seller,Islamabad,Home & Kitchen,Balanced,5,6,5,150,low,0
+high_logistics_cost,SELLER-3106,SME Exporter,Karachi,Auto Parts,Online Heavy,9,8,4,288,high,1
+high_logistics_cost,SELLER-3108,SME Exporter,Faisalabad,Electronics,COD Heavy,9,9,6,486,high,1
+high_logistics_cost,SELLER-3113,Logistics Provider,Faisalabad,Auto Parts,Balanced,5,4,5,100,low,0
+high_logistics_cost,SELLER-3134,Marketplace Seller,Lahore,Textiles,COD Heavy,8,5,4,160,medium,1
+high_logistics_cost,SELLER-3135,SME Exporter,Gwadar,Textiles,COD Heavy,9,7,5,315,high,1
+high_logistics_cost,SELLER-3140,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,7,5,4,140,low,0
+high_logistics_cost,SELLER-3142,Large Enterprise,Faisalabad,Auto Parts,COD Heavy,4,4,4,64,low,0
+high_logistics_cost,SELLER-3144,SME Exporter,Faisalabad,Machinery,Online Heavy,7,9,6,378,high,1
+high_logistics_cost,SELLER-3145,SME Exporter,Multan,Electronics,Online Heavy,10,8,4,320,high,1
+high_logistics_cost,SELLER-3149,SME Exporter,Faisalabad,Electronics,COD Heavy,3,4,2,24,very low,0
+high_logistics_cost,SELLER-3151,SME Exporter,Islamabad,Home & Kitchen,Balanced,9,6,4,216,medium,1
+high_logistics_cost,SELLER-3152,SME Exporter,Faisalabad,Home & Kitchen,COD Heavy,9,5,4,180,medium,1
+high_logistics_cost,SELLER-3154,Marketplace Seller,Lahore,Textiles,Balanced,6,4,5,120,low,0
+high_logistics_cost,SELLER-3160,SME Exporter,Islamabad,Pharmaceuticals,Online Heavy,7,9,6,378,high,1
+high_logistics_cost,SELLER-3161,Large Enterprise,Faisalabad,Pharmaceuticals,COD Heavy,5,5,4,100,low,0
+high_logistics_cost,SELLER-3168,SME Exporter,Karachi,Machinery,Online Heavy,6,6,4,144,low,0
+high_logistics_cost,SELLER-3171,SME Exporter,Karachi,Pharmaceuticals,COD Heavy,9,8,5,360,high,1
+high_logistics_cost,SELLER-3173,SME Exporter,Lahore,Machinery,COD Heavy,9,5,5,225,medium,1
+high_logistics_cost,SELLER-3187,Large Enterprise,Faisalabad,Pharmaceuticals,Online Heavy,5,4,3,60,low,0
+high_logistics_cost,SELLER-3196,Logistics Provider,Multan,Electronics,COD Heavy,8,6,5,240,medium,1
+high_logistics_cost,SELLER-3199,Logistics Provider,Gwadar,Machinery,COD Heavy,9,7,4,252,high,1
+inconsistent_shipping,SELLER-3004,SME Exporter,Gwadar,Textiles,COD Heavy,6,6,4,144,low,0
+inconsistent_shipping,SELLER-3008,Large Enterprise,Gwadar,Electronics,COD Heavy,5,2,1,10,very low,0
+inconsistent_shipping,SELLER-3010,SME Exporter,Islamabad,Home & Kitchen,Online Heavy,7,5,4,140,low,0
+inconsistent_shipping,SELLER-3027,Large Enterprise,Faisalabad,Textiles,Online Heavy,8,4,4,128,low,0
+inconsistent_shipping,SELLER-3030,Large Enterprise,Karachi,Auto Parts,Online Heavy,3,1,2,6,very low,0
+inconsistent_shipping,SELLER-3032,SME Exporter,Islamabad,Machinery,Online Heavy,5,4,3,60,low,0
+inconsistent_shipping,SELLER-3034,Marketplace Seller,Gwadar,Auto Parts,Balanced,10,7,5,350,high,1
+inconsistent_shipping,SELLER-3037,SME Exporter,Gwadar,Electronics,Online Heavy,9,8,4,288,high,1
+inconsistent_shipping,SELLER-3042,SME Exporter,Gwadar,Machinery,Balanced,8,6,4,192,medium,1
+inconsistent_shipping,SELLER-3050,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,9,8,5,360,high,1
+inconsistent_shipping,SELLER-3058,SME Exporter,Karachi,Electronics,Balanced,8,5,5,200,medium,1
+inconsistent_shipping,SELLER-3062,Logistics Provider,Multan,Textiles,COD Heavy,10,8,4,320,high,1
+inconsistent_shipping,SELLER-3069,Marketplace Seller,Multan,Textiles,Online Heavy,8,4,4,128,low,0
+inconsistent_shipping,SELLER-3070,Logistics Provider,Multan,Pharmaceuticals,Balanced,5,4,5,100,low,0
+inconsistent_shipping,SELLER-3077,SME Exporter,Faisalabad,Pharmaceuticals,Online Heavy,5,3,4,60,low,0
+inconsistent_shipping,SELLER-3089,Large Enterprise,Lahore,Electronics,Online Heavy,6,5,3,90,low,0
+inconsistent_shipping,SELLER-3096,Large Enterprise,Karachi,Auto Parts,Balanced,6,6,5,180,medium,1
+inconsistent_shipping,SELLER-3098,SME Exporter,Karachi,Home & Kitchen,COD Heavy,9,6,4,216,medium,1
+inconsistent_shipping,SELLER-3104,Marketplace Seller,Islamabad,Home & Kitchen,Balanced,5,2,2,20,very low,0
+inconsistent_shipping,SELLER-3106,SME Exporter,Karachi,Auto Parts,Online Heavy,5,5,5,125,low,0
+inconsistent_shipping,SELLER-3108,SME Exporter,Faisalabad,Electronics,COD Heavy,7,6,5,210,medium,1
+inconsistent_shipping,SELLER-3126,Logistics Provider,Gwadar,Machinery,COD Heavy,7,6,5,210,medium,1
+inconsistent_shipping,SELLER-3140,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,6,5,5,150,low,0
+inconsistent_shipping,SELLER-3144,SME Exporter,Faisalabad,Machinery,Online Heavy,8,5,4,160,medium,1
+inconsistent_shipping,SELLER-3145,SME Exporter,Multan,Electronics,Online Heavy,8,4,5,160,medium,1
+inconsistent_shipping,SELLER-3151,SME Exporter,Islamabad,Home & Kitchen,Balanced,8,5,5,200,medium,1
+inconsistent_shipping,SELLER-3154,Marketplace Seller,Lahore,Textiles,Balanced,7,5,5,175,medium,1
+inconsistent_shipping,SELLER-3155,SME Exporter,Faisalabad,Electronics,Balanced,7,7,6,294,high,1
+inconsistent_shipping,SELLER-3157,Logistics Provider,Gwadar,Auto Parts,COD Heavy,5,5,4,100,low,0
+inconsistent_shipping,SELLER-3160,SME Exporter,Islamabad,Pharmaceuticals,Online Heavy,9,5,5,225,medium,1
+inconsistent_shipping,SELLER-3168,SME Exporter,Karachi,Machinery,Online Heavy,9,10,4,360,high,1
+inconsistent_shipping,SELLER-3171,SME Exporter,Karachi,Pharmaceuticals,COD Heavy,3,5,4,60,low,0
+inconsistent_shipping,SELLER-3173,SME Exporter,Lahore,Machinery,COD Heavy,6,4,5,120,low,0
+inconsistent_shipping,SELLER-3176,Large Enterprise,Gwadar,Auto Parts,COD Heavy,8,8,5,320,high,1
+inconsistent_shipping,SELLER-3191,Marketplace Seller,Gwadar,Textiles,COD Heavy,6,4,3,72,low,0
+inconsistent_shipping,SELLER-3199,Logistics Provider,Gwadar,Machinery,COD Heavy,5,5,5,125,low,0
+late_delivery_domestic,SELLER-3004,SME Exporter,Gwadar,Textiles,COD Heavy,5,5,5,125,low,0
+late_delivery_domestic,SELLER-3008,Large Enterprise,Gwadar,Electronics,COD Heavy,9,7,5,315,high,1
+late_delivery_domestic,SELLER-3020,Large Enterprise,Karachi,Textiles,Online Heavy,6,4,5,120,low,0
+late_delivery_domestic,SELLER-3027,Large Enterprise,Faisalabad,Textiles,Online Heavy,9,5,5,225,medium,1
+late_delivery_domestic,SELLER-3030,Large Enterprise,Karachi,Auto Parts,Online Heavy,7,4,4,112,low,0
+late_delivery_domestic,SELLER-3041,Large Enterprise,Islamabad,Pharmaceuticals,COD Heavy,4,5,4,80,low,0
+late_delivery_domestic,SELLER-3042,SME Exporter,Gwadar,Machinery,Balanced,6,4,3,72,low,0
+late_delivery_domestic,SELLER-3050,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,6,4,4,96,low,0
+late_delivery_domestic,SELLER-3053,Marketplace Seller,Multan,Textiles,Balanced,8,6,5,240,medium,1
+late_delivery_domestic,SELLER-3058,SME Exporter,Karachi,Electronics,Balanced,10,8,6,480,high,1
+late_delivery_domestic,SELLER-3059,SME Exporter,Faisalabad,Textiles,Balanced,7,6,4,168,medium,1
+late_delivery_domestic,SELLER-3069,Marketplace Seller,Multan,Textiles,Online Heavy,7,9,4,252,high,1
+late_delivery_domestic,SELLER-3073,Logistics Provider,Multan,Auto Parts,COD Heavy,8,5,4,160,medium,1
+late_delivery_domestic,SELLER-3077,SME Exporter,Faisalabad,Pharmaceuticals,Online Heavy,8,5,5,200,medium,1
+late_delivery_domestic,SELLER-3084,SME Exporter,Lahore,Auto Parts,Online Heavy,8,4,5,160,medium,1
+late_delivery_domestic,SELLER-3085,SME Exporter,Gwadar,Electronics,Balanced,6,6,5,180,medium,1
+late_delivery_domestic,SELLER-3087,Large Enterprise,Islamabad,Machinery,Balanced,8,7,6,336,high,1
+late_delivery_domestic,SELLER-3089,Large Enterprise,Lahore,Electronics,Online Heavy,6,5,5,150,low,0
+late_delivery_domestic,SELLER-3104,Marketplace Seller,Islamabad,Home & Kitchen,Balanced,7,6,4,168,medium,1
+late_delivery_domestic,SELLER-3106,SME Exporter,Karachi,Auto Parts,Online Heavy,8,5,5,200,medium,1
+late_delivery_domestic,SELLER-3108,SME Exporter,Faisalabad,Electronics,COD Heavy,6,6,4,144,low,0
+late_delivery_domestic,SELLER-3115,Marketplace Seller,Gwadar,Electronics,COD Heavy,9,5,4,180,medium,1
+late_delivery_domestic,SELLER-3122,SME Exporter,Gwadar,Pharmaceuticals,COD Heavy,9,4,5,180,medium,1
+late_delivery_domestic,SELLER-3125,SME Exporter,Lahore,Electronics,COD Heavy,5,4,5,100,low,0
+late_delivery_domestic,SELLER-3126,Logistics Provider,Gwadar,Machinery,COD Heavy,8,10,4,320,high,1
+late_delivery_domestic,SELLER-3134,Marketplace Seller,Lahore,Textiles,COD Heavy,5,4,4,80,low,0
+late_delivery_domestic,SELLER-3138,SME Exporter,Faisalabad,Pharmaceuticals,COD Heavy,8,5,5,200,medium,1
+late_delivery_domestic,SELLER-3140,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,7,4,5,140,low,0
+late_delivery_domestic,SELLER-3142,Large Enterprise,Faisalabad,Auto Parts,COD Heavy,8,7,6,336,high,1
+late_delivery_domestic,SELLER-3143,SME Exporter,Faisalabad,Textiles,COD Heavy,9,8,5,360,high,1
+late_delivery_domestic,SELLER-3151,SME Exporter,Islamabad,Home & Kitchen,Balanced,9,4,4,144,low,0
+late_delivery_domestic,SELLER-3154,Marketplace Seller,Lahore,Textiles,Balanced,7,6,5,210,medium,1
+late_delivery_domestic,SELLER-3156,Large Enterprise,Lahore,Textiles,COD Heavy,9,5,5,225,medium,1
+late_delivery_domestic,SELLER-3160,SME Exporter,Islamabad,Pharmaceuticals,Online Heavy,7,4,4,112,low,0
+late_delivery_domestic,SELLER-3171,SME Exporter,Karachi,Pharmaceuticals,COD Heavy,8,4,4,128,low,0
+late_delivery_domestic,SELLER-3173,SME Exporter,Lahore,Machinery,COD Heavy,5,3,2,30,very low,0
+late_delivery_domestic,SELLER-3176,Large Enterprise,Gwadar,Auto Parts,COD Heavy,7,4,5,140,low,0
+late_delivery_domestic,SELLER-3177,SME Exporter,Gwadar,Pharmaceuticals,COD Heavy,6,5,3,90,low,0
+late_delivery_domestic,SELLER-3187,Large Enterprise,Faisalabad,Pharmaceuticals,Online Heavy,9,4,4,144,low,0
+late_delivery_domestic,SELLER-3196,Logistics Provider,Multan,Electronics,COD Heavy,6,5,4,120,low,0
+legacy_payment_methods,SELLER-3010,SME Exporter,Islamabad,Home & Kitchen,Online Heavy,8,5,4,160,medium,1
+legacy_payment_methods,SELLER-3020,Large Enterprise,Karachi,Textiles,Online Heavy,8,5,4,160,medium,1
+legacy_payment_methods,SELLER-3027,Large Enterprise,Faisalabad,Textiles,Online Heavy,7,8,5,280,high,1
+legacy_payment_methods,SELLER-3034,Marketplace Seller,Gwadar,Auto Parts,Balanced,8,4,4,128,low,0
+legacy_payment_methods,SELLER-3037,SME Exporter,Gwadar,Electronics,Online Heavy,6,4,5,120,low,0
+legacy_payment_methods,SELLER-3050,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,5,4,4,80,low,0
+legacy_payment_methods,SELLER-3053,Marketplace Seller,Multan,Textiles,Balanced,8,10,6,480,high,1
+legacy_payment_methods,SELLER-3058,SME Exporter,Karachi,Electronics,Balanced,6,4,5,120,low,0
+legacy_payment_methods,SELLER-3059,SME Exporter,Faisalabad,Textiles,Balanced,9,4,4,144,low,0
+legacy_payment_methods,SELLER-3061,SME Exporter,Gwadar,Textiles,Online Heavy,7,4,5,140,low,0
+legacy_payment_methods,SELLER-3070,Logistics Provider,Multan,Pharmaceuticals,Balanced,5,4,5,100,low,0
+legacy_payment_methods,SELLER-3084,SME Exporter,Lahore,Auto Parts,Online Heavy,8,4,4,128,low,0
+legacy_payment_methods,SELLER-3085,SME Exporter,Gwadar,Electronics,Balanced,6,6,4,144,low,0
+legacy_payment_methods,SELLER-3087,Large Enterprise,Islamabad,Machinery,Balanced,5,4,5,100,low,0
+legacy_payment_methods,SELLER-3089,Large Enterprise,Lahore,Electronics,Online Heavy,6,5,3,90,low,0
+legacy_payment_methods,SELLER-3096,Large Enterprise,Karachi,Auto Parts,Balanced,9,5,4,180,medium,1
+legacy_payment_methods,SELLER-3101,Large Enterprise,Multan,Home & Kitchen,Online Heavy,6,5,5,150,low,0
+legacy_payment_methods,SELLER-3106,SME Exporter,Karachi,Auto Parts,Online Heavy,8,7,6,336,high,1
+legacy_payment_methods,SELLER-3108,SME Exporter,Faisalabad,Electronics,COD Heavy,9,9,6,486,high,1
+legacy_payment_methods,SELLER-3122,SME Exporter,Gwadar,Pharmaceuticals,COD Heavy,5,5,5,125,low,0
+legacy_payment_methods,SELLER-3125,SME Exporter,Lahore,Electronics,COD Heavy,7,4,5,140,low,0
+legacy_payment_methods,SELLER-3131,SME Exporter,Gwadar,Electronics,Online Heavy,4,4,4,64,low,0
+legacy_payment_methods,SELLER-3134,Marketplace Seller,Lahore,Textiles,COD Heavy,5,6,4,120,low,0
+legacy_payment_methods,SELLER-3142,Large Enterprise,Faisalabad,Auto Parts,COD Heavy,4,4,4,64,low,0
+legacy_payment_methods,SELLER-3145,SME Exporter,Multan,Electronics,Online Heavy,7,5,5,175,medium,1
+legacy_payment_methods,SELLER-3149,SME Exporter,Faisalabad,Electronics,COD Heavy,9,5,4,180,medium,1
+legacy_payment_methods,SELLER-3154,Marketplace Seller,Lahore,Textiles,Balanced,6,4,4,96,low,0
+legacy_payment_methods,SELLER-3156,Large Enterprise,Lahore,Textiles,COD Heavy,9,6,4,216,medium,1
+legacy_payment_methods,SELLER-3161,Large Enterprise,Faisalabad,Pharmaceuticals,COD Heavy,9,5,4,180,medium,1
+legacy_payment_methods,SELLER-3176,Large Enterprise,Gwadar,Auto Parts,COD Heavy,5,5,4,100,low,0
+legacy_payment_methods,SELLER-3177,SME Exporter,Gwadar,Pharmaceuticals,COD Heavy,5,4,5,100,low,0
+real_time_tracking_issue,SELLER-3010,SME Exporter,Islamabad,Home & Kitchen,Online Heavy,7,10,6,420,high,1
+real_time_tracking_issue,SELLER-3020,Large Enterprise,Karachi,Textiles,Online Heavy,5,6,5,150,low,0
+real_time_tracking_issue,SELLER-3027,Large Enterprise,Faisalabad,Textiles,Online Heavy,3,3,4,36,very low,0
+real_time_tracking_issue,SELLER-3034,Marketplace Seller,Gwadar,Auto Parts,Balanced,8,8,6,384,high,1
+real_time_tracking_issue,SELLER-3037,SME Exporter,Gwadar,Electronics,Online Heavy,6,6,5,180,medium,1
+real_time_tracking_issue,SELLER-3041,Large Enterprise,Islamabad,Pharmaceuticals,COD Heavy,6,5,2,60,low,0
+real_time_tracking_issue,SELLER-3050,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,6,5,3,90,low,0
+real_time_tracking_issue,SELLER-3058,SME Exporter,Karachi,Electronics,Balanced,7,6,5,210,medium,1
+real_time_tracking_issue,SELLER-3059,SME Exporter,Faisalabad,Textiles,Balanced,8,5,5,200,medium,1
+real_time_tracking_issue,SELLER-3061,SME Exporter,Gwadar,Textiles,Online Heavy,5,4,3,60,low,0
+real_time_tracking_issue,SELLER-3062,Logistics Provider,Multan,Textiles,COD Heavy,7,6,5,210,medium,1
+real_time_tracking_issue,SELLER-3069,Marketplace Seller,Multan,Textiles,Online Heavy,6,3,3,54,low,0
+real_time_tracking_issue,SELLER-3070,Logistics Provider,Multan,Pharmaceuticals,Balanced,8,5,4,160,medium,1
+real_time_tracking_issue,SELLER-3071,SME Exporter,Karachi,Textiles,Balanced,2,3,3,18,very low,0
+real_time_tracking_issue,SELLER-3077,SME Exporter,Faisalabad,Pharmaceuticals,Online Heavy,6,4,4,96,low,0
+real_time_tracking_issue,SELLER-3084,SME Exporter,Lahore,Auto Parts,Online Heavy,8,5,5,200,medium,1
+real_time_tracking_issue,SELLER-3096,Large Enterprise,Karachi,Auto Parts,Balanced,5,6,5,150,low,0
+real_time_tracking_issue,SELLER-3101,Large Enterprise,Multan,Home & Kitchen,Online Heavy,7,10,4,280,high,1
+real_time_tracking_issue,SELLER-3134,Marketplace Seller,Lahore,Textiles,COD Heavy,8,4,4,128,low,0
+real_time_tracking_issue,SELLER-3138,SME Exporter,Faisalabad,Pharmaceuticals,COD Heavy,5,6,4,120,low,0
+real_time_tracking_issue,SELLER-3140,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,5,6,5,150,low,0
+real_time_tracking_issue,SELLER-3142,Large Enterprise,Faisalabad,Auto Parts,COD Heavy,7,5,4,140,low,0
+real_time_tracking_issue,SELLER-3144,SME Exporter,Faisalabad,Machinery,Online Heavy,9,4,4,144,low,0
+real_time_tracking_issue,SELLER-3149,SME Exporter,Faisalabad,Electronics,COD Heavy,6,3,4,72,low,0
+real_time_tracking_issue,SELLER-3156,Large Enterprise,Lahore,Textiles,COD Heavy,8,4,5,160,medium,1
+real_time_tracking_issue,SELLER-3157,Logistics Provider,Gwadar,Auto Parts,COD Heavy,9,5,5,225,medium,1
+real_time_tracking_issue,SELLER-3160,SME Exporter,Islamabad,Pharmaceuticals,Online Heavy,9,5,5,225,medium,1
+real_time_tracking_issue,SELLER-3171,SME Exporter,Karachi,Pharmaceuticals,COD Heavy,5,6,5,150,low,0
+real_time_tracking_issue,SELLER-3173,SME Exporter,Lahore,Machinery,COD Heavy,6,4,3,72,low,0
+real_time_tracking_issue,SELLER-3187,Large Enterprise,Faisalabad,Pharmaceuticals,Online Heavy,7,6,5,210,medium,1
+real_time_tracking_issue,SELLER-3199,Logistics Provider,Gwadar,Machinery,COD Heavy,7,9,5,315,high,1
+warehouse_allocation_issue,SELLER-3007,Marketplace Seller,Islamabad,Machinery,Balanced,5,5,4,100,low,0
+warehouse_allocation_issue,SELLER-3010,SME Exporter,Islamabad,Home & Kitchen,Online Heavy,5,4,5,100,low,0
+warehouse_allocation_issue,SELLER-3011,Marketplace Seller,Karachi,Pharmaceuticals,Balanced,8,6,4,192,medium,1
+warehouse_allocation_issue,SELLER-3014,SME Exporter,Gwadar,Home & Kitchen,Balanced,7,6,4,168,medium,1
+warehouse_allocation_issue,SELLER-3020,Large Enterprise,Karachi,Textiles,Online Heavy,8,8,6,384,high,1
+warehouse_allocation_issue,SELLER-3027,Large Enterprise,Faisalabad,Textiles,Online Heavy,5,5,4,100,low,0
+warehouse_allocation_issue,SELLER-3031,SME Exporter,Faisalabad,Machinery,COD Heavy,6,5,4,120,low,0
+warehouse_allocation_issue,SELLER-3032,SME Exporter,Islamabad,Machinery,Online Heavy,9,10,5,450,high,1
+warehouse_allocation_issue,SELLER-3034,Marketplace Seller,Gwadar,Auto Parts,Balanced,8,4,4,128,low,0
+warehouse_allocation_issue,SELLER-3037,SME Exporter,Gwadar,Electronics,Online Heavy,7,6,4,168,medium,1
+warehouse_allocation_issue,SELLER-3042,SME Exporter,Gwadar,Machinery,Balanced,6,6,5,180,medium,1
+warehouse_allocation_issue,SELLER-3050,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,10,7,4,280,high,1
+warehouse_allocation_issue,SELLER-3053,Marketplace Seller,Multan,Textiles,Balanced,5,4,3,60,low,0
+warehouse_allocation_issue,SELLER-3055,Marketplace Seller,Faisalabad,Auto Parts,COD Heavy,5,5,4,100,low,0
+warehouse_allocation_issue,SELLER-3058,SME Exporter,Karachi,Electronics,Balanced,7,4,4,112,low,0
+warehouse_allocation_issue,SELLER-3061,SME Exporter,Gwadar,Textiles,Online Heavy,3,5,4,60,low,0
+warehouse_allocation_issue,SELLER-3062,Logistics Provider,Multan,Textiles,COD Heavy,8,6,5,240,medium,1
+warehouse_allocation_issue,SELLER-3069,Marketplace Seller,Multan,Textiles,Online Heavy,8,6,5,240,medium,1
+warehouse_allocation_issue,SELLER-3070,Logistics Provider,Multan,Pharmaceuticals,Balanced,9,9,5,405,high,1
+warehouse_allocation_issue,SELLER-3071,SME Exporter,Karachi,Textiles,Balanced,7,9,4,252,high,1
+warehouse_allocation_issue,SELLER-3073,Logistics Provider,Multan,Auto Parts,COD Heavy,2,4,3,24,very low,0
+warehouse_allocation_issue,SELLER-3077,SME Exporter,Faisalabad,Pharmaceuticals,Online Heavy,8,4,5,160,medium,1
+warehouse_allocation_issue,SELLER-3085,SME Exporter,Gwadar,Electronics,Balanced,6,6,4,144,low,0
+warehouse_allocation_issue,SELLER-3089,Large Enterprise,Lahore,Electronics,Online Heavy,4,3,2,24,very low,0
+warehouse_allocation_issue,SELLER-3096,Large Enterprise,Karachi,Auto Parts,Balanced,9,8,6,432,high,1
+warehouse_allocation_issue,SELLER-3101,Large Enterprise,Multan,Home & Kitchen,Online Heavy,6,6,5,180,medium,1
+warehouse_allocation_issue,SELLER-3104,Marketplace Seller,Islamabad,Home & Kitchen,Balanced,5,5,5,125,low,0
+warehouse_allocation_issue,SELLER-3106,SME Exporter,Karachi,Auto Parts,Online Heavy,7,6,5,210,medium,1
+warehouse_allocation_issue,SELLER-3113,Logistics Provider,Faisalabad,Auto Parts,Balanced,9,4,4,144,low,0
+warehouse_allocation_issue,SELLER-3115,Marketplace Seller,Gwadar,Electronics,COD Heavy,5,5,3,75,low,0
+warehouse_allocation_issue,SELLER-3122,SME Exporter,Gwadar,Pharmaceuticals,COD Heavy,5,5,3,75,low,0
+warehouse_allocation_issue,SELLER-3125,SME Exporter,Lahore,Electronics,COD Heavy,5,4,4,80,low,0
+warehouse_allocation_issue,SELLER-3134,Marketplace Seller,Lahore,Textiles,COD Heavy,7,5,5,175,medium,1
+warehouse_allocation_issue,SELLER-3140,Marketplace Seller,Karachi,Pharmaceuticals,COD Heavy,7,6,4,168,medium,1
+warehouse_allocation_issue,SELLER-3143,SME Exporter,Faisalabad,Textiles,COD Heavy,8,8,5,320,high,1
+warehouse_allocation_issue,SELLER-3145,SME Exporter,Multan,Electronics,Online Heavy,8,10,4,320,high,1
+warehouse_allocation_issue,SELLER-3149,SME Exporter,Faisalabad,Electronics,COD Heavy,6,4,5,120,low,0
+warehouse_allocation_issue,SELLER-3152,SME Exporter,Faisalabad,Home & Kitchen,COD Heavy,9,5,5,225,medium,1
+warehouse_allocation_issue,SELLER-3154,Marketplace Seller,Lahore,Textiles,Balanced,9,8,6,432,high,1
+warehouse_allocation_issue,SELLER-3156,Large Enterprise,Lahore,Textiles,COD Heavy,6,4,5,120,low,0
+warehouse_allocation_issue,SELLER-3157,Logistics Provider,Gwadar,Auto Parts,COD Heavy,8,6,4,192,medium,1
+warehouse_allocation_issue,SELLER-3168,SME Exporter,Karachi,Machinery,Online Heavy,5,4,5,100,low,0
+warehouse_allocation_issue,SELLER-3171,SME Exporter,Karachi,Pharmaceuticals,COD Heavy,7,5,5,175,medium,1
+warehouse_allocation_issue,SELLER-3176,Large Enterprise,Gwadar,Auto Parts,COD Heavy,9,6,4,216,medium,1
+warehouse_allocation_issue,SELLER-3187,Large Enterprise,Faisalabad,Pharmaceuticals,Online Heavy,6,5,2,60,low,0
+warehouse_allocation_issue,SELLER-3191,Marketplace Seller,Gwadar,Textiles,COD Heavy,4,4,4,64,low,0
+warehouse_allocation_issue,SELLER-3196,Logistics Provider,Multan,Electronics,COD Heavy,9,5,4,180,medium,1

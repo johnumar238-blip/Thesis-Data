@@ -1,0 +1,304 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import pulp
+
+# ==========================================================
+# CONFIG
+# ==========================================================
+EXCEL_PATH = "Pakistan_Demand_Allocation_Solver_MultiWH_with_Imports_UPDATED_v4.xlsx"
+
+# Baseline LP solution (optional, for comparison charts)
+BASELINE_LP_CSV = "LP_solution_allocations.csv"
+USE_BASELINE_LP = True
+
+# Existing (always open) + candidates (binary decisions)
+EXISTING_WH_IDS = ["KHI", "LHE", "ISB"]
+CANDIDATE_WH_IDS = ["FSD", "MUX", "PEW", "UET"]  # edit to your candidate list
+
+DEFAULT_FIXED_OPEN_COST = 8000.0
+MAX_NEW_WAREHOUSES = None  # e.g. 2 to force MILP to pick best 2
+
+# Output files
+OUT_OPEN = "MILP_open_decisions.csv"
+OUT_ALLOC = "MILP_solution_allocations.csv"
+
+# Thesis figure filenames
+FIG_OPEN_BARS   = "Figure_MILP_Open_Decisions.png"
+FIG_COST_COMP   = "Figure_Baseline_vs_MILP_TotalCost.png"
+FIG_DIST_COMP   = "Figure_Baseline_vs_MILP_Distance.png"
+FIG_WH_SHARE    = "Figure_MILP_Warehouse_Share.png"
+FIG_TOP_LONG    = "Figure_MILP_Top15_Longest.png"
+
+# ==========================================================
+# LOAD INPUTS
+# ==========================================================
+def load_inputs(path: str):
+    dem = pd.read_excel(path, sheet_name="CityCat_Demand", header=2)
+    dem = dem[dem["Include"].fillna(0).astype(int) == 1].copy()
+    dem = dem[["Key", "DemandUnits"]].dropna()
+    dem["DemandUnits"] = pd.to_numeric(dem["DemandUnits"], errors="coerce").fillna(0.0)
+
+    arcs = pd.read_excel(path, sheet_name="Model_MultiWH", header=7)
+    arcs = arcs[arcs["Include"].fillna(0).astype(int) == 1].copy()
+
+    required_cols = ["CityCat_Key", "WH_ID", "UnitCost", "Distance_km"]
+    for c in required_cols:
+        if c not in arcs.columns:
+            raise ValueError(f"Model_MultiWH missing required column: {c}")
+
+    keep_cols = ["CityCat_Key", "WH_ID", "Warehouse", "City_ID", "City", "Category", "UnitCost", "Distance_km"]
+    keep_cols = [c for c in keep_cols if c in arcs.columns]
+    arcs = arcs[keep_cols].dropna(subset=["CityCat_Key", "WH_ID", "UnitCost"])
+
+    wh = pd.read_excel(path, sheet_name="Warehouses", header=2).copy()
+    if "WH_ID" not in wh.columns:
+        raise ValueError("Warehouses sheet must contain WH_ID.")
+
+    # Capacity column detection
+    cap_col = None
+    for cand in ["Capacity", "CapacityUnits", "Cap", "K_i", "WarehouseCapacity"]:
+        if cand in wh.columns:
+            cap_col = cand
+            break
+    if cap_col is None:
+        wh["Capacity"] = 10**15
+        cap_col = "Capacity"
+    else:
+        wh[cap_col] = pd.to_numeric(wh[cap_col], errors="coerce").fillna(10**15)
+
+    wh = wh[["WH_ID", cap_col]].rename(columns={cap_col: "Capacity"})
+    return dem, arcs, wh
+
+# ==========================================================
+# MILP SOLVER (Facility Location + Allocation)
+# ==========================================================
+def solve_milp(dem, arcs, wh, existing_ids, candidate_ids):
+    active_pool = set(existing_ids) | set(candidate_ids)
+    arcs = arcs[arcs["WH_ID"].isin(active_pool)].copy()
+
+    arcs = arcs.merge(dem, left_on="CityCat_Key", right_on="Key", how="left")
+    arcs = arcs.dropna(subset=["DemandUnits"])
+    arcs["DemandUnits"] = arcs["DemandUnits"].astype(float)
+
+    citycat_keys = sorted(arcs["CityCat_Key"].unique().tolist())
+    wh_ids = sorted(arcs["WH_ID"].unique().tolist())
+
+    cap_map = wh.set_index("WH_ID")["Capacity"].to_dict()
+    for w in wh_ids:
+        cap_map.setdefault(w, 10**15)
+
+    # fixed costs
+    fixed_map = {w: 0.0 for w in existing_ids}
+    for w in candidate_ids:
+        fixed_map[w] = DEFAULT_FIXED_OPEN_COST
+
+    arc_index = [(row["WH_ID"], row["CityCat_Key"]) for _, row in arcs.iterrows()]
+    cost = {(row["WH_ID"], row["CityCat_Key"]): float(row["UnitCost"]) for _, row in arcs.iterrows()}
+    dist = {(row["WH_ID"], row["CityCat_Key"]): float(row["Distance_km"]) for _, row in arcs.iterrows()}
+
+    prob = pulp.LpProblem("FacilityLocation_MILP", pulp.LpMinimize)
+
+    x = pulp.LpVariable.dicts("x", arc_index, lowBound=0, cat=pulp.LpContinuous)
+    y = pulp.LpVariable.dicts("y", candidate_ids, lowBound=0, upBound=1, cat=pulp.LpBinary)
+
+    prob += (
+        pulp.lpSum(cost[a] * x[a] for a in arc_index) +
+        pulp.lpSum(fixed_map[w] * y[w] for w in candidate_ids)
+    )
+
+    demand_map = arcs.groupby("CityCat_Key")["DemandUnits"].first().to_dict()
+    for key in citycat_keys:
+        prob += pulp.lpSum(x[(w, key)] for w in wh_ids if (w, key) in x) == float(demand_map[key]), f"Demand_{key}"
+
+    # capacities
+    for w in existing_ids:
+        if w in wh_ids:
+            prob += pulp.lpSum(x[(w, key)] for key in citycat_keys if (w, key) in x) <= float(cap_map[w]), f"Cap_exist_{w}"
+
+    for w in candidate_ids:
+        if w in wh_ids:
+            prob += pulp.lpSum(x[(w, key)] for key in citycat_keys if (w, key) in x) <= float(cap_map[w]) * y[w], f"Cap_cand_{w}"
+
+    # optional max number of new warehouses
+    if MAX_NEW_WAREHOUSES is not None:
+        prob += pulp.lpSum(y[w] for w in candidate_ids) <= int(MAX_NEW_WAREHOUSES), "MaxNewWH"
+
+    solver = pulp.PULP_CBC_CMD(msg=False)
+    status = prob.solve(solver)
+    status_str = pulp.LpStatus[status]
+
+    alloc_rows = []
+    for (w, key), var in x.items():
+        val = var.value() or 0.0
+        if val > 1e-9:
+            alloc_rows.append({
+                "WH_ID": w,
+                "CityCat_Key": key,
+                "Alloc_Qty": float(val),
+                "UnitCost": float(cost[(w, key)]),
+                "Distance_km": float(dist[(w, key)]),
+            })
+
+    alloc = pd.DataFrame(alloc_rows)
+    if not alloc.empty:
+        alloc["AllocCost"] = alloc["Alloc_Qty"] * alloc["UnitCost"]
+
+    open_decisions = pd.DataFrame([{"WH_ID": w, "Open_y": int(round(y[w].value() or 0.0))} for w in candidate_ids])
+
+    # KPIs
+    transport_cost = float(alloc["AllocCost"].sum()) if not alloc.empty else 0.0
+    fixed_cost = float(sum(fixed_map[w] * int(round(y[w].value() or 0.0)) for w in candidate_ids))
+    total_cost = transport_cost + fixed_cost
+
+    total_qty = float(alloc["Alloc_Qty"].sum()) if not alloc.empty else 0.0
+    avg_dist = float((alloc["Alloc_Qty"] * alloc["Distance_km"]).sum() / total_qty) if total_qty > 0 else 0.0
+    max_dist = float(alloc["Distance_km"].max()) if total_qty > 0 else 0.0
+
+    kpis = {
+        "Status": status_str,
+        "Transport_Cost": transport_cost,
+        "Fixed_Open_Cost": fixed_cost,
+        "Total_Cost": total_cost,
+        "Avg_Distance_km": avg_dist,
+        "Max_Distance_km": max_dist
+    }
+    return alloc, open_decisions, kpis
+
+# ==========================================================
+# BASELINE KPIs LOADER (from LP CSV)
+# ==========================================================
+def load_baseline_kpis(lp_csv: str):
+    lp = pd.read_csv(lp_csv)
+    total_cost = float(lp["AllocCost"].sum())
+    total_qty = float(lp["Alloc_Qty"].sum())
+    if "Distance_km" in lp.columns and total_qty > 0:
+        avg_dist = float((lp["Alloc_Qty"] * lp["Distance_km"]).sum() / total_qty)
+        max_dist = float(lp["Distance_km"].max())
+    else:
+        avg_dist, max_dist = np.nan, np.nan
+    return {"Total_Cost": total_cost, "Avg_Distance_km": avg_dist, "Max_Distance_km": max_dist}
+
+# ==========================================================
+# PLOTTING HELPERS
+# ==========================================================
+def save_bar(x, y, xlabel, ylabel, title, out_png, horizontal=False):
+    plt.figure(figsize=(10, 6))
+    if horizontal:
+        plt.barh(x, y)
+        plt.xlabel(ylabel)
+        plt.ylabel(xlabel)
+    else:
+        plt.bar(x, y)
+        plt.xlabel(xlabel)
+        plt.ylabel(ylabel)
+    plt.title(title)
+    plt.savefig(out_png, dpi=300, bbox_inches="tight")
+    plt.close()
+
+# ==========================================================
+# MAIN
+# ==========================================================
+if __name__ == "__main__":
+    dem, arcs, wh = load_inputs(EXCEL_PATH)
+    alloc, open_df, milp_kpis = solve_milp(dem, arcs, wh, EXISTING_WH_IDS, CANDIDATE_WH_IDS)
+
+    # Save outputs
+    open_df.to_csv(OUT_OPEN, index=False)
+    alloc.to_csv(OUT_ALLOC, index=False)
+
+    print("=== MILP KPIs ===")
+    print(milp_kpis)
+    print(f"Saved: {OUT_OPEN}")
+    print(f"Saved: {OUT_ALLOC}")
+
+    # ------------------------------------------------------
+    # FIGURE 1: Open decisions
+    # ------------------------------------------------------
+    save_bar(
+        x=open_df["WH_ID"].astype(str),
+        y=open_df["Open_y"].astype(int),
+        xlabel="Candidate Warehouse (WH_ID)",
+        ylabel="Open (1=yes, 0=no)",
+        title="MILP: Candidate Warehouse Opening Decisions",
+        out_png=FIG_OPEN_BARS
+    )
+
+    # ------------------------------------------------------
+    # FIGURE 2: Baseline vs MILP Total Cost
+    # ------------------------------------------------------
+    if USE_BASELINE_LP:
+        base_kpis = load_baseline_kpis(BASELINE_LP_CSV)
+        comp_cost = pd.DataFrame([
+            {"Model": "Baseline LP", "Total_Cost": base_kpis["Total_Cost"]},
+            {"Model": "MILP (Open+Alloc)", "Total_Cost": milp_kpis["Total_Cost"]}
+        ])
+        save_bar(
+            x=comp_cost["Model"],
+            y=comp_cost["Total_Cost"],
+            xlabel="Model",
+            ylabel="Total Cost",
+            title="Baseline vs MILP: Total Logistics Cost",
+            out_png=FIG_COST_COMP
+        )
+
+        # --------------------------------------------------
+        # FIGURE 3: Baseline vs MILP Distance (Avg & Max)
+        # --------------------------------------------------
+        dist_comp = pd.DataFrame([
+            {"Model": "Baseline LP", "Metric": "Avg Distance", "Value": base_kpis["Avg_Distance_km"]},
+            {"Model": "MILP",        "Metric": "Avg Distance", "Value": milp_kpis["Avg_Distance_km"]},
+            {"Model": "Baseline LP", "Metric": "Max Distance", "Value": base_kpis["Max_Distance_km"]},
+            {"Model": "MILP",        "Metric": "Max Distance", "Value": milp_kpis["Max_Distance_km"]},
+        ])
+
+        # make two bars per metric
+        plt.figure(figsize=(10, 6))
+        for metric in ["Avg Distance", "Max Distance"]:
+            sub = dist_comp[dist_comp["Metric"] == metric]
+            plt.plot(sub["Model"], sub["Value"], marker="o", label=metric)
+        plt.xlabel("Model")
+        plt.ylabel("Distance (km)")
+        plt.title("Baseline vs MILP: Service Distance Comparison")
+        plt.legend()
+        plt.savefig(FIG_DIST_COMP, dpi=300, bbox_inches="tight")
+        plt.close()
+
+    # ------------------------------------------------------
+    # FIGURE 4: MILP warehouse share (allocated qty)
+    # ------------------------------------------------------
+    if not alloc.empty:
+        wh_share = alloc.groupby("WH_ID", as_index=False)["Alloc_Qty"].sum().sort_values("Alloc_Qty", ascending=False)
+        save_bar(
+            x=wh_share["WH_ID"].astype(str),
+            y=wh_share["Alloc_Qty"],
+            xlabel="Warehouse (WH_ID)",
+            ylabel="Allocated Quantity (units)",
+            title="MILP Solution: Allocation Share by Warehouse",
+            out_png=FIG_WH_SHARE
+        )
+
+    # ------------------------------------------------------
+    # FIGURE 5: Top 15 longest served links in MILP
+    # ------------------------------------------------------
+    if not alloc.empty and "Distance_km" in alloc.columns:
+        top15 = alloc.sort_values("Distance_km", ascending=False).head(15).copy()
+        top15["Label"] = top15["WH_ID"].astype(str) + " → " + top15["CityCat_Key"].astype(str)
+
+        save_bar(
+            x=top15["Label"][::-1],
+            y=top15["Distance_km"][::-1],
+            xlabel="Route (Warehouse → CityCat)",
+            ylabel="Distance (km)",
+            title="MILP Solution: Top 15 Longest Served City-Category Links",
+            out_png=FIG_TOP_LONG,
+            horizontal=True
+        )
+
+    print("✅ Figures generated:")
+    print(FIG_OPEN_BARS)
+    if USE_BASELINE_LP:
+        print(FIG_COST_COMP)
+        print(FIG_DIST_COMP)
+    print(FIG_WH_SHARE)
+    print(FIG_TOP_LONG)
